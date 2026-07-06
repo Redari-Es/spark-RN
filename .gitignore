@@ -1,0 +1,60 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+.yarn/
+
+# Expo
+.expo/
+.expo-shared/
+dist/
+web-build/
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.orig.*
+
+# Native
+ios/
+android/
+*.xcworkspace
+*.xcodeproj
+*.gradle
+
+# Metro
+.metro-health-check*
+
+# Debug
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# macOS
+.DS_Store
+*.pem
+
+# Environment
+.env
+.env*.local
+
+# TypeScript
+*.tsbuildinfo
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Testing
+coverage/
+
+# Claude / AI
+claude.md
+CLAUDE.md
+*.claude
+
+# OS
+Thumbs.db

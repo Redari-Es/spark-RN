@@ -41,7 +41,7 @@ export default function CompleteScreen() {
   };
 
   return (
-    <View className="flex-1 bg-white items-center justify-center px-6">
+    <View className="flex-1 bg-white items-center justify-center px-6 pt-16">
       {/* Celebration */}
       <View className="items-center mb-6">
         <View className="w-20 h-20 bg-gray-900 rounded-full items-center justify-center mb-4">

@@ -73,7 +73,7 @@ export default function HomeScreen() {
   return (
     <ScrollView className="flex-1 bg-white" showsVerticalScrollIndicator={false}>
       {/* Header */}
-      <View className="px-6 pt-14 pb-8 items-center">
+      <View className="px-6 pt-16 pb-8 items-center">
         <Text className="text-4xl font-bold text-gray-900 tracking-tight text-center">SPARK</Text>
         <View className="h-1 w-8 bg-gray-900 rounded-full mt-3 mb-2" />
         <Text className="text-sm text-gray-400 text-center">碎片时间，知识火花</Text>

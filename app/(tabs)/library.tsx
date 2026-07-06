@@ -7,6 +7,54 @@ import { Fragment, RitualType } from '../../src/types';
 import { RITUAL_TYPE_CONFIG } from '../../src/constants/rituals';
 import { MOCK_FRAGMENTS } from '../../src/data/mock-data';
 
+const TYPE_FILTER_STYLES: Record<RitualType | 'all', { activeBg: string; activeText: string; inactiveBg: string; inactiveText: string; border: string }> = {
+  all: {
+    activeBg: '#1A1A1A',
+    activeText: '#FFFFFF',
+    inactiveBg: '#F5F5F5',
+    inactiveText: '#666666',
+    border: '#E5E5E5',
+  },
+  knowledge: {
+    activeBg: '#4A90D9',
+    activeText: '#FFFFFF',
+    inactiveBg: '#E8F0FE',
+    inactiveText: '#4A90D9',
+    border: '#B8D4F7',
+  },
+  creation: {
+    activeBg: '#E8913A',
+    activeText: '#FFFFFF',
+    inactiveBg: '#FFF3E8',
+    inactiveText: '#E8913A',
+    border: '#FFD8B3',
+  },
+  record: {
+    activeBg: '#5DBE8C',
+    activeText: '#FFFFFF',
+    inactiveBg: '#E8F8F0',
+    inactiveText: '#5DBE8C',
+    border: '#B3E8CE',
+  },
+  thinking: {
+    activeBg: '#9B6DD1',
+    activeText: '#FFFFFF',
+    inactiveBg: '#F3E8FF',
+    inactiveText: '#9B6DD1',
+    border: '#D8C2F0',
+  },
+};
+
+const CATEGORY_COLORS = [
+  { bg: '#E8F0FE', text: '#4A90D9', border: '#B8D4F7' },
+  { bg: '#FFF3E8', text: '#E8913A', border: '#FFD8B3' },
+  { bg: '#E8F8F0', text: '#5DBE8C', border: '#B3E8CE' },
+  { bg: '#F3E8FF', text: '#9B6DD1', border: '#D8C2F0' },
+  { bg: '#FFF0F0', text: '#D14A4A', border: '#F7B8B8' },
+  { bg: '#F0F8FF', text: '#4A7AD1', border: '#B8D0F7' },
+  { bg: '#FFF8E8', text: '#C99B2C', border: '#F0D88C' },
+];
+
 export default function LibraryScreen() {
   const router = useRouter();
   const { fragments, loadFragments } = useFragmentStore();
@@ -44,17 +92,18 @@ export default function LibraryScreen() {
   return (
     <View className="flex-1 bg-white">
       {/* Header */}
-      <View className="px-6 pt-12 pb-4 items-center">
+      <View className="px-6 pt-16 pb-4 items-center">
         <Text className="text-2xl font-bold text-gray-900">知识库</Text>
         <Text className="text-sm text-gray-400 mt-1">{allFragments.length} 个碎片 · {Object.keys(categories).length} 个主题</Text>
       </View>
 
       {/* Search */}
       <View className="px-6 mb-4">
-        <View className="bg-gray-50 rounded-xl px-4 py-3 flex-row items-center">
-          <Text className="text-gray-400 mr-2">🔍</Text>
+        <View className="bg-gray-50 rounded-xl px-4 py-3 flex-row items-center border border-gray-100">
+          <Text className="text-gray-400 mr-2 text-base">🔍</Text>
           <TextInput
             placeholder="搜索碎片..."
+            placeholderTextColor="#999999"
             value={search}
             onChangeText={setSearch}
             className="flex-1 text-base text-gray-900"
@@ -62,48 +111,59 @@ export default function LibraryScreen() {
         </View>
       </View>
 
-      {/* Type Filter */}
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} className="px-6 mb-4">
-        <Pressable
-          onPress={() => setFilter('all')}
-          className={`px-4 py-2 rounded-full mr-2 ${
-            filter === 'all' ? 'bg-gray-900' : 'bg-gray-100'
-          }`}
-        >
-          <Text className={`text-sm font-medium ${filter === 'all' ? 'text-white' : 'text-gray-600'}`}>
-            全部 {allFragments.length}
-          </Text>
-        </Pressable>
-        {(Object.keys(RITUAL_TYPE_CONFIG) as RitualType[]).map((type) => {
-          const count = allFragments.filter((f) => f.type === type).length;
-          return (
-            <Pressable
-              key={type}
-              onPress={() => setFilter(type)}
-              className={`px-4 py-2 rounded-full mr-2 ${
-                filter === type ? 'bg-gray-900' : 'bg-gray-100'
-              }`}
-            >
-              <Text className={`text-sm font-medium ${filter === type ? 'text-white' : 'text-gray-600'}`}>
-                {RITUAL_TYPE_CONFIG[type].icon} {RITUAL_TYPE_CONFIG[type].label} {count}
-              </Text>
-            </Pressable>
-          );
-        })}
-      </ScrollView>
+      {/* Type Filter - 换行排列 */}
+      <View className="px-6 mb-4">
+        <View className="flex-row flex-wrap">
+          {(['all', ...Object.keys(RITUAL_TYPE_CONFIG)] as (RitualType | 'all')[]).map((type) => {
+            const count = type === 'all'
+              ? allFragments.length
+              : allFragments.filter((f) => f.type === type).length;
+            const isActive = filter === type;
+            const style = TYPE_FILTER_STYLES[type];
+            const label = type === 'all'
+              ? '全部'
+              : `${RITUAL_TYPE_CONFIG[type as RitualType].icon} ${RITUAL_TYPE_CONFIG[type as RitualType].label}`;
+            return (
+              <Pressable
+                key={type}
+                onPress={() => setFilter(type)}
+                className="px-3.5 py-1.5 rounded-full mr-2 mb-2 border"
+                style={{
+                  backgroundColor: isActive ? style.activeBg : style.inactiveBg,
+                  borderColor: isActive ? style.activeBg : style.border,
+                }}
+              >
+                <Text
+                  className="text-sm font-medium"
+                  style={{ color: isActive ? style.activeText : style.inactiveText }}
+                >
+                  {label} {count}
+                </Text>
+              </Pressable>
+            );
+          })}
+        </View>
+      </View>
 
       {/* Categories */}
       {!search && filter === 'all' && (
         <View className="px-6 mb-4">
           <Text className="text-sm font-medium text-gray-700 mb-3">按主题</Text>
           <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-            {Object.entries(categories).map(([name, count]) => (
-              <View key={name} className="bg-gray-50 rounded-xl px-4 py-2.5 mr-2 border border-gray-100">
-                <Text className="text-sm text-gray-700 font-medium">
-                  {name} <Text className="text-gray-400 font-normal">{count}</Text>
-                </Text>
-              </View>
-            ))}
+            {Object.entries(categories).map(([name, count], index) => {
+              const color = CATEGORY_COLORS[index % CATEGORY_COLORS.length];
+              return (
+                <View
+                  key={name}
+                  className="rounded-xl px-4 py-2.5 mr-2.5 border"
+                  style={{ backgroundColor: color.bg, borderColor: color.border }}
+                >
+                  <Text className="text-sm font-medium" style={{ color: color.text }}>
+                    {name} <Text className="font-normal opacity-70">{count}</Text>
+                  </Text>
+                </View>
+              );
+            })}
           </ScrollView>
         </View>
       )}

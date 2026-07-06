@@ -302,7 +302,7 @@ export default function RitualScreen() {
   return (
     <View className="flex-1 bg-white">
       {/* Header */}
-      <View className="px-6 pt-12 pb-2 flex-row items-center justify-between">
+      <View className="px-6 pt-16 pb-2 flex-row items-center justify-between">
         <Pressable onPress={handleSkip} className="p-2 -ml-2">
           <Text className="text-2xl text-gray-400">←</Text>
         </Pressable>
